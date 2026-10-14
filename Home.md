@@ -9,6 +9,8 @@ Aplikasi monitoring HP anak via Telegram, tampilannya kalkulator biasa. Buat ora
 - [[Instalasi]] — ambil APK, pasang di HP anak, isi token + Chat ID, bereskan izin.
 - [[Perintah]] — semua 46 perintah Telegram + alias bahasa alami.
 - [[Fitur Cerdas]] — watch kata/nomor, geofence, jam malam, digest, sentinel kesehatan.
+- [[Skenario]] — contoh pakai harian: sekolah, darurat, malam hari.
+- [[Privasi Batasan]] — data milik siapa, yang tidak dilakukan, batasan wajar.
 - [[FAQ]] — error umum dan obatnya.
 
 ## Catatan hukum

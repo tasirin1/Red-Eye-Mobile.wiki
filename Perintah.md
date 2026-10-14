@@ -49,6 +49,10 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/apps [N]` | Daftar aplikasi (5–50, default 30) |
 | `/digest` | Ringkasan harian sekarang |
 | `/minggu` | Laporan 7 hari |
+| `/jejak` | Jejak lokasi + rute peta |
+| `/waspada` | Skor kewaspadaan 0-100 |
+| `/hilang` | Bunyi + lokasi + foto |
+| `/jemput` | Kabari saat dekat rumah |
 
 ## Kontrol HP
 

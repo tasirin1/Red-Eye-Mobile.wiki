@@ -32,6 +32,14 @@ Awasi nomor tertentu (maks 10, min 7 digit, cocok lintas format `08...`/`628...`
 
 SMS/panggilan dari nomor tak ada di kontak dilabeli `🆕 Nomor baru`; nomor yang muncul ≥3x sehari dilabeli `🔁 Nx hari ini`. SMS juga dilabeli `🔑 Kemungkinan OTP` / `📢 Kemungkinan promo`.
 
+## 👣 Jejak & jemput
+
+`/jejak` tampilkan 24 titik terakhir + tautan rute. `/jemput 500` (butuh `/home`) kabari sekali saat anak dalam radius, lalu mati sendiri.
+
+## 🛡️ Skor waspada & begadang
+
+`/waspada` nilai 0–100 dari watch hit, nomor baru, begadang, dan posisi luar rumah. Tiap pagi otomatis alert bila aktivitas 23–05 >10.
+
 ## 🩺 Sentinel kesehatan
 
 Otomatis kabari owner bila: data sepi >48 jam, lokasi gagal 5x beruntun, antrean ≥50, izin dicabut, baterai <15%. Throttle 12–24 jam biar tak spam.

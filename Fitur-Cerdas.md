@@ -40,3 +40,4 @@ Otomatis kabari owner bila: data sepi >48 jam, lokasi gagal 5x beruntun, antrean
 
 - Sync merenggang otomatis saat sepi (sampai 4x interval / 30 mnt), rapat lagi saat ada data baru.
 - Lokasi tak dikirim ulang bila <100 m dari terakhir. Foto gelap/duplikat dilewati.
+- Tugas kirim dibatasi (maks 3 antre + 1 jalan): offline lama tak numpuk puluhan jadwal.

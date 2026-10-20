@@ -16,6 +16,8 @@
 | Nggak bisa uninstall | Matikan Device Admin dulu di Settings HP |
 | Interval tak bisa disimpan offline | Wajar bila token/chat ikut diubah; interval saja bisa disimpan offline bila kredensial sama |
 | Ganti bot baru | Aturan lama (watch, geofence, curfew) ikut ter-reset otomatis |
+| Mau ganti token/Chat ID/owner dari jauh | Kirim `/pulihkan` dari private chat owner, lalu file `.redeyebak` + PIN. Bot validasi token/chat + tes kirim; kalau gagal, setelan lama tetap. Buka bot baru dan `/start` sekali dari chat tujuan dulu |
+| Restore via bot gagal / bot lama mati | Cek kode error yang dibalas bot (token/chat/tes kirim). Setelan lama tidak diubah kalau validasi gagal. Kalau sudah terlanjur ganti dan bot baru tidak merespons, buka Setup di HP dan restore manual |
 | Antrean menumpuk | `/flush` untuk kirim sekarang, `/clearqueue` untuk buang |
 | Notifikasi penting tenggelam | Notif OTP/bank/missed-call selalu prioritas; riwayat tampilkan 20 terakhir |
 | Test Connection sukses tapi tak ada pesan | Memang begitu — tombol itu tidak mengirim pesan. Pakai Send Status Now |

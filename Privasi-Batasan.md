@@ -4,7 +4,7 @@
 
 - Data (SMS, panggilan, foto, lokasi) mengalir **HP anak → bot Telegram milikmu**. Tak ada server pihak ketiga milik pengembang.
 - Token bot hanya tersimpan terenkripsi di HP anak (`EncryptedSharedPreferences`), diisi manual via Setup. Tak pernah dibake ke APK.
-- Backup setelan (`.redeyebak`) juga terenkripsi PIN dan hanya kamu yang menyimpannya.
+- Backup setelan (`.redeyebak`) juga terenkripsi PIN dan hanya kamu yang menyimpannya. Kalau file dikirim ke bot lewat `/pulihkan`, file itu sempat tersimpan di Telegram; bot menghapus pesan file dan PIN setelah diproses, tapi tetap pakai PIN minimal 8 digit dan hapus juga dari sisi Telegram kalau perlu.
 
 ## Yang TIDAK dilakukan app ini
 

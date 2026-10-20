@@ -31,7 +31,7 @@
 7. Tap **Anti-kill & Autostart**: izinkan autostart merek HP (Xiaomi/Oppo/Vivo/Huawei/Samsung/dll), matikan batasan baterai (unrestricted), dan izinkan **tampil di atas aplikasi lain**. Nyalakan Device Admin kalau perlu proteksi uninstall. Setelah itu tap **Tes anti-mati** untuk membuktikan service bisa hidup lagi sendiri.
 8. Kalau mau ringkasan pemakaian layar (`/layar`), tap **Screen time access** lalu aktifkan untuk app ini.
 9. Tap **Enable monitoring**, selesai. Cek via **Send Status Now**.
-10. Opsional: buat backup setelan lewat tombol di Setup (file `.redeyebak` terenkripsi PIN) supaya pindah HP tidak perlu ketik ulang token; restore hanya mengisi form, tetap tap **Save**.
+10. Opsional: buat backup setelan lewat tombol di Setup (file `.redeyebak` terenkripsi PIN) supaya pindah HP tidak perlu ketik ulang token. Backup kini menyertakan owner ID; restore lewat Setup hanya mengisi form (owner diterapkan saat **Save**), tetap tap **Save**. Untuk mengganti token/Chat ID/owner dari jarak jauh, kirim `/pulihkan` dari private chat owner lalu ikuti [[Perintah#Pulihkan setelan lewat bot]].
 
 ## 5. Pairing owner (wajib untuk perintah)
 

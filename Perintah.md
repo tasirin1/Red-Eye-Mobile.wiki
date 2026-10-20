@@ -106,6 +106,7 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/help` | Menu tombol interaktif |
 | `/tombol` | Buka panel **🔢 Atur angka** |
 | `/login <PIN>` | Login saat owner belum tertaut; PIN dari Setup, lalu chat pengirim menjadi owner + tujuan pemantauan |
+| `/logout` | Cabut sesi owner (private chat owner + PIN aktif); perintah owner terkunci sampai `/login <PIN>` lagi |
 | `/pulihkan` | Pulihkan token bot, Chat ID, owner, dan interval dari file `.redeyebak` (private chat owner) |
 | `/audit` | 30 catatan audit perintah sensitif terakhir (private chat owner) |
 | `/bersihkan media 30` | Hapus cache foto/video/rekaman lokal lebih lama dari 30 hari |

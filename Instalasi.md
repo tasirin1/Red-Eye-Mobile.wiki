@@ -43,6 +43,8 @@ Ada dua cara, pilih salah satu:
 
 **A. Login PIN (bila PIN akses diisi).** Dari private chat bot, kirim `/login <PIN>` memakai PIN dari Setup. PIN benar membuat akun itu menjadi owner dan **Chat ID tujuan ikut pindah ke private chat tersebut**. PIN salah dibatasi 5 kali per akun (kunci 15 menit) dan 20 kali total (kunci 1 jam); pesan `/login` dihapus setelah diproses. Selama PIN aktif, link pairing dan `/start <chat ID> <kode>` dimatikan.
 
+Setelah login, `/logout` (atau tombol **🚪 Logout owner** di menu **⚙️ Alat & kontrol**) mencabut sesi owner. Owner ID dihapus dan perintah owner terkunci sampai `/login <PIN>` lagi. Logout hanya mencabut akses perintah; Chat ID dan pengiriman monitoring tetap sampai ada owner baru yang login.
+
 **B. Link pairing (bila PIN akses kosong).**
 
 1. Di status Setup ada kode pairing 6 digit + Chat ID. Kode berlaku 24 jam; buka Setup lagi kalau sudah kedaluwarsa.

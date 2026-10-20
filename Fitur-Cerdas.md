@@ -47,6 +47,8 @@ SMS/panggilan dari nomor tak ada di kontak dilabeli `🆕 Nomor baru`; nomor yan
 
 Isi **PIN akses bot** (6-12 digit) di Setup. Selama owner belum tertaut, user lain bisa mengirim `/login <PIN>` dari private chat; PIN benar menjadikan akun itu owner dan mengganti Chat ID tujuan ke chat tersebut. PIN salah dibatasi 5 kali per akun dan 20 kali total. PIN tidak ikut backup, dan link pairing otomatis nonaktif selama PIN dipakai.
 
+Saat sudah login, `/logout` dari private chat owner (atau tombol **🚪 Logout owner** di **⚙️ Alat & kontrol**) menghapus owner ID dan mengunci perintah owner sampai `/login <PIN>` lagi. Logout hanya mencabut akses perintah; Chat ID dan pengiriman monitoring tetap sampai owner baru login.
+
 ## 🩺 Sentinel & pemulihan otomatis
 
 - Otomatis kabari owner bila: data sepi >48 jam, lokasi gagal 5x beruntun, antrean ≥50, izin dicabut, baterai <15%. Throttle 12–24 jam biar tak spam.

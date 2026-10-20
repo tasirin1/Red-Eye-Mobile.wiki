@@ -4,14 +4,23 @@ Aplikasi monitoring HP anak via Telegram, tampilannya kalkulator biasa. Buat ora
 
 > Token bot TIDAK pernah dibake ke APK. Satu-satunya sumber kredensial adalah input manual di halaman Setup aplikasi.
 
+Repo: [tasirin1/Red-Eye-Mobile](https://github.com/tasirin1/Red-Eye-Mobile) · Rilis: [Releases](https://github.com/tasirin1/Red-Eye-Mobile/releases)
+
 ## Mulai dari sini
 
 - [[Instalasi]] — ambil APK, pasang di HP anak, isi token + Chat ID, bereskan izin.
-- [[Perintah]] — semua 46 perintah Telegram + alias bahasa alami.
-- [[Fitur Cerdas]] — watch kata/nomor, geofence, jam malam, digest, sentinel kesehatan.
+- [[Perintah]] — semua perintah Telegram, menu tombol, dan alias bahasa alami.
+- [[Fitur Cerdas]] — watch kata/nomor, geofence, jam malam, digest, pemulihan otomatis.
 - [[Skenario]] — contoh pakai harian: sekolah, darurat, malam hari.
 - [[Privasi Batasan]] — data milik siapa, yang tidak dilakukan, batasan wajar.
 - [[FAQ]] — error umum dan obatnya.
+- [[Developer]] — build via GitHub Actions, struktur kode, aturan patch.
+
+## Catatan
+
+- Wiki ini mengikuti rilis terbaru (ditulis saat `v1.6.403`); detail bisa berubah antar versi.
+- Panduan singkat juga ada di [`README.md`](https://github.com/tasirin1/Red-Eye-Mobile#readme) repo.
+- Menu tombol di Telegram: buka `/help`, lalu pilih kategori. Tiap kategori diakhiri tombol **🏠 Menu utama**.
 
 ## Catatan hukum
 

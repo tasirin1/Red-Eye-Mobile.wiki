@@ -2,8 +2,9 @@
 
 ## Data milik siapa
 
-- Data (SMS, panggilan, foto, lokasi) mengalir **HP anak → bot Telegram milikmu**. Tak ada server pihak ketiga.
-- Token bot hanya tersimpan terenkripsi di HP anak, diisi manual via Setup. Tak pernah dibake ke APK, tak ikut backup HP.
+- Data (SMS, panggilan, foto, lokasi) mengalir **HP anak → bot Telegram milikmu**. Tak ada server pihak ketiga milik pengembang.
+- Token bot hanya tersimpan terenkripsi di HP anak (`EncryptedSharedPreferences`), diisi manual via Setup. Tak pernah dibake ke APK.
+- Backup setelan (`.redeyebak`) juga terenkripsi PIN dan hanya kamu yang menyimpannya.
 
 ## Yang TIDAK dilakukan app ini
 
@@ -14,9 +15,11 @@
 ## Batasan wajar
 
 - Lokasi butuh GPS + izin latar; dalam gedung akurasinya turun.
-- Foto butuh izin kamera; screenshot butuh izin ulang tiap reboot (Android yang menghapusnya).
+- Foto butuh izin kamera. Screenshot lewat **Capture Screen** biasanya minta izin ulang tiap reboot; jalur **Aksesibilitas** (disarankan) tetap jalan setelah restart. Di Android 13+ sideload perlu **Izinkan setelan terbatas**, dan sebagian merek punya pemblokir tambahan.
 - Doze / mode hemat ekstrem bisa menunda kirim — matikan optimasi baterai untuk app ini.
 - Riwayat `/history` mencakup ±12 bulan terakhir; antrean offline kedaluwarsa 7 hari.
+- Notifikasi yang diteruskan bergantung pada izin Notification access dan bisa dimatikan sistem kapan saja.
+- Telegram membatasi ukuran/bentuk media; video panjang atau file besar bisa gagal terkirim.
 
 ## Aturan pakai
 

@@ -2,11 +2,29 @@
 
 Semua perintah owner — kirim dari akun yang sudah pairing (lihat [[Instalasi]]). Rincian sensitif (`/home`, `/school`, `/jampulang`, `/watch`, `/watchnomor` status) hanya dijawab via **private chat**.
 
+## Menu tombol (disarankan)
+
+Kirim `/help` untuk membuka menu interaktif. Menu utama berisi tombol cepat (Foto, Layar, Lokasi, Status, Baterai, Darurat) dan pintu kategori:
+
+| Kategori | Isi |
+|----------|-----|
+| **📷 Media** | Foto, tangkap layar, pilih kamera depan/belakang, rekam audio/video |
+| **📱 Komunikasi** | Panggilan, SMS terakhir, kirim SMS, SMS tertunda, notifikasi, cari kontak, riwayat nomor |
+| **🗺️ Lokasi & jejak** | Lokasi, jejak hari ini, jemput, kendara, geofence rumah/sekolah |
+| **ℹ️ Info & data** | Status, ringkas, baterai, uptime, versi, izin, penyimpanan, aplikasi, pemakaian layar, sinyal hidup, uji anti-mati |
+| **🛡️ Pengawasan** | Patroli, mode malam, awasi kata/nomor, jam pulang, hemat data, kewaspadaan, HP hilang, pemulihan |
+| **⚙️ Alat & kontrol** | Jeda/lanjut, kunci, bunyi, kirim/buang antrean, restart, hentikan, atur angka |
+| **🔢 Atur angka** | Interval foto/patroli/sinkron, jeda foto, rekam audio/video, bunyi, denyut kabar, jemput |
+
+Tiap kategori diakhiri tombol **🏠 Menu utama**. Perpindahan tampilan mengedit pesan menu yang sama, jadi riwayat chat tidak menumpuk. Tombol **🤳 Pakai kamera depan** / **📷 Pakai kamera belakang** hanya memilih lensa untuk foto berikutnya. Tombol yang butuh isian membalas prompt; balas nilainya, atau balas `help` (`bantuan`/`cara`/`?`) untuk keterangan tombol itu.
+
+Tombol pada pesan lama tetap berfungsi. Kalau tombol terasa "kedaluwarsa", ketuk lagi — bot mengirim menu baru.
+
 ## Tanpa slash juga bisa
 
-Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → lokasi; `foto` → foto; `ding`, `bunyi` → bunyi; `kunci` → kunci; `baterai` → baterai; `bantu`, `tolong`, `menu` → bantuan; `lanjut` → resume; `versi` → versi; `darurat`, `minggu`, `laporan`, `pulang` → pasangannya. Salah ketik dikoreksi otomatis ("Maksudnya /status?").
+Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → lokasi; `foto` → foto; `ding`, `bunyi` → bunyi; `kunci` → kunci; `baterai` → baterai; `bantu`, `tolong`, `menu` → menu; `lanjut` → resume; `versi` → versi; `darurat`, `minggu`, `laporan`, `pulang` → pasangannya. Salah ketik dikoreksi otomatis ("Maksudnya /status?").
 
-## Darurat & status
+## Darurat, status & diagnostik
 
 | Perintah | Fungsi |
 |----------|--------|
@@ -20,14 +38,17 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/perms` | Daftar izin ✅/❌ |
 | `/log` | Log error terakhir |
 | `/ping [camera\|location]` | Cek delay bot |
+| `/alive` | Bukti service masih hidup |
+| `/cekmati` | Uji pemulihan anti-mati |
+| `/sembuh` | Pemulihan penuh sekarang |
 
-## Foto, lokasi, rekam
+## Foto, layar, lokasi, rekam
 
 | Perintah | Fungsi |
 |----------|--------|
 | `/photo [depan\|belakang]` | Foto sekarang |
-| `/camera depan\|belakang` | Ganti kamera |
-| `/screenshot` | Screenshot layar (butuh izin sekali di Setup) |
+| `/camera depan\|belakang` | Ganti kamera untuk foto berikutnya |
+| `/screenshot` | Screenshot layar (butuh izin di Setup) |
 | `/location` | Lokasi sekarang + jarak dari laporan terakhir |
 | `/record 5-600` | Rekam audio (detik) |
 | `/recordvideo 5-180` | Rekam video (detik) |
@@ -35,9 +56,10 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/pause menit` | Jeda foto sementara (1–480) |
 | `/patrol on\|off` | Patroli foto + lokasi otomatis |
 | `/patrolinterval 5-180` | Interval patroli menit |
-| `/night on\|off` | Sunyi 23:00–05:00 (foto+patrol berhenti) |
+| `/night on\|off` | Sunyi 23:00–05:00 (foto+patroli berhenti; SMS/panggilan/notif tetap) |
+| `/layar [1-24]` | Pemakaian layar per aplikasi (jam, bawaan 24) |
 
-## Riwayat
+## Riwayat & laporan
 
 | Perintah | Fungsi |
 |----------|--------|
@@ -50,11 +72,24 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/digest` | Ringkasan harian sekarang |
 | `/minggu` | Laporan 7 hari |
 | `/jejak` | Jejak lokasi + rute peta |
-| `/waspada` | Skor kewaspadaan 0-100 |
+| `/waspada` | Skor kewaspadaan 0–100 |
 | `/hilang` | Bunyi + lokasi + foto |
-| `/jemput` | Kabari saat dekat rumah |
 
-## Kontrol HP
+## Pengawasan & geofence
+
+| Perintah | Fungsi |
+|----------|--------|
+| `/watch kata1,kata2\|status\|off` | Awasi kata di SMS/notifikasi (maks 10) |
+| `/watchnomor 0812,...\|status\|off` | Awasi nomor (maks 10, lintas format) |
+| `/home lat,lon,radius\|status\|off` | Geofence rumah (radius 50–5000 m) |
+| `/school lat,lon,radius\|status\|off` | Geofence sekolah |
+| `/jampulang HH:MM\|off` | Alert lewat jam malam masih di luar rumah |
+| `/jemput [50-5000\|off]` | Kabari sekali saat dekat rumah (butuh `/home`) |
+| `/kendara on\|off\|status` | Kabar berkendara |
+| `/hematdata on\|off\|status` | Tahan foto/video/rekaman sampai Wi-Fi |
+| `/heartbeat 1-48\|0` | Kabar "masih hidup" tiap N jam (`0` = mati) |
+
+## Kontrol HP & bot
 
 | Perintah | Fungsi |
 |----------|--------|
@@ -67,4 +102,8 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/restart` | Restart loop monitoring |
 | `/flush` | Kirim antrean sekarang |
 | `/clearqueue` | Buang antrean |
-| `/help` | Daftar perintah |
+| `/help` | Menu tombol interaktif |
+| `/tombol` | Buka panel **🔢 Atur angka** |
+| `/start <chat ID> <kode>` | Pairing owner (private chat) |
+
+Perintah bernilai angka (`/photointerval`, `/patrolinterval`, `/pause`, `/syncinterval`, `/record`, `/recordvideo`, `/ring`, `/heartbeat`, `/jemput`) paling mudah lewat tombol **🔢 Atur angka**. Mengetiknya langsung tetap berfungsi; balasan angka dari tombol hanya berlaku 5 menit.

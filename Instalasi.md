@@ -3,12 +3,12 @@
 ## 1. Bikin bot Telegram
 
 1. Chat ke `@BotFather`, kirim `/newbot`, ikuti langkahnya, simpan tokennya.
-2. Chat ke `@userinfobot` buat ambil ID Telegram kamu — itu Chat ID owner.
+2. Chat ke `@userinfobot` buat ambil ID Telegram kamu — itu Chat ID owner. Pakai ID chat tempat bot mengirim laporan (private chat paling mudah; pastikan bot memang bisa mengirim ke chat itu).
 
 ## 2. Ambil APK
 
 - Buka halaman **Releases** repo, unduh `redeye-vX.Y.Z-release.apk` terbaru (atau `*-debug.apk` buat coba-coba).
-- Alternatif: tab **Actions > Build APK > Run workflow**, ambil dari artifacts `apks`.
+- Alternatif: tab **Actions > Build APK > Run workflow**, ambil dari artifacts `apks`. Di sana namanya `redeye-debug.apk` dan `redeye-release.apk`.
 
 ## 3. Pasang di HP anak
 
@@ -20,19 +20,29 @@
 ## 4. Setup (sekali saja)
 
 1. Di kalkulator ketik `1234` lalu tekan `=` — halaman Setup kebuka.
-2. Isi token bot + Chat ID + interval, tap **Save**.
-3. Tap **Test Connection**, pastikan pesan masuk ke Telegram.
-4. Tap **Grant permissions** sampai semua hijau, lalu berikan background location (Allow all the time).
-5. Nyalakan akses notifikasi kalau mau forward notifikasi.
-6. Tap **Capture Screen** + izinkan sekali kalau mau pakai `/screenshot`.
-7. Matikan batasan baterai (unrestricted) biar tak dimatikan Doze.
-8. Nyalakan Device Admin kalau perlu proteksi uninstall.
-9. Tap **Enable monitoring**, selesai. Cek via **Send Status**.
+2. Isi token bot + Chat ID + interval, tap **Save**. Interval bisa diubah lagi nanti lewat tombol **🔢 Atur angka**.
+3. Tap **Test Connection**. Tombol ini hanya mengecek token + Chat ID ke Telegram (`getMe` + `getChat`) dan menyimpan setelan; **tidak mengirim pesan apa pun**. Untuk memastikan pesan benar-benar sampai, tap **Send Status Now**.
+4. Tap **Grant all permissions** sampai semua hijau, lalu berikan background location (**Allow all the time**).
+5. Nyalakan akses notifikasi kalau mau forward notifikasi. Di Android 13+ muncul panduan **Info aplikasi → menu tiga titik → Izinkan setelan terbatas**.
+6. Screenshot (`/screenshot`):
+   - Cara cepat: tap **Capture Screen** dan izinkan sekali. Izin ini biasanya hangus tiap reboot.
+   - Cara tahan lama: tap **Aktifkan Aksesibilitas**, lalu di daftar layanan Aksesibilitas pilih aplikasi ini dan nyalakan — cukup sekali, tangkap layar tetap jalan walau HP restart. Jalur ini juga dipakai kalau izin Capture Screen belum diberikan.
+   - Di Android 13+ aktifkan dulu **Izinkan setelan terbatas** seperti langkah 5. Di Oppo/Realme/OnePlus/ColorOS dan sebagian Xiaomi/HyperOS masih ada pemblokir kedua: **Opsi pengembang → Nonaktifkan pemantauan izin**.
+7. Tap **Anti-kill & Autostart**: izinkan autostart merek HP (Xiaomi/Oppo/Vivo/Huawei/Samsung/dll), matikan batasan baterai (unrestricted), dan izinkan **tampil di atas aplikasi lain**. Nyalakan Device Admin kalau perlu proteksi uninstall. Setelah itu tap **Tes anti-mati** untuk membuktikan service bisa hidup lagi sendiri.
+8. Kalau mau ringkasan pemakaian layar (`/layar`), tap **Screen time access** lalu aktifkan untuk app ini.
+9. Tap **Enable monitoring**, selesai. Cek via **Send Status Now**.
+10. Opsional: buat backup setelan lewat tombol di Setup (file `.redeyebak` terenkripsi PIN) supaya pindah HP tidak perlu ketik ulang token; restore hanya mengisi form, tetap tap **Save**.
 
 ## 5. Pairing owner (wajib untuk perintah)
 
-1. Di status Setup ada kode pairing 6 digit + Chat ID.
+1. Di status Setup ada kode pairing 6 digit + Chat ID. Kode berlaku 24 jam; buka Setup lagi kalau sudah kedaluwarsa.
 2. Dari Telegram kamu (private chat dengan bot), kirim `/start <chat ID> <kode>`.
 3. Bot balas owner tertaut. Mulai sekarang perintah owner hanya jalan dari kamu.
+
+## 6. Update versi
+
+- Pasang APK baru langsung di atas yang lama (signature sama) — data dan token tetap.
+- Kalau muncul **App not installed**, biasanya signature beda: backup setelan dulu, uninstall versi lama, lalu install baru dan restore.
+- Cek versi terpasang dengan `/version`.
 
 Catatan: kalkulatornya beneran bisa dipakai. Ketik angka setelah `=` mulai hitungan baru, maksimal 12 digit.

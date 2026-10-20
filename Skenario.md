@@ -20,6 +20,7 @@ Contoh pakai nyata, tinggal tiru.
 
 - `/darurat` — lokasi + foto + baterai sekaligus, tembus jeda monitoring.
 - Baterai HP anak sekarat? `/battery` dulu; bila <15% owner otomatis dikabari.
+- HP hilang? `/hilang` — bunyi + lokasi + foto sekaligus.
 
 ## Malam hari
 
@@ -29,3 +30,21 @@ Contoh pakai nyata, tinggal tiru.
 ## HP anak hilang di rumah
 
 - `/ring 30` — bunyi 30 detik walau mode senyap (volume dikembalikan otomatis).
+- Kalau perlu lihat sekitar: `/photo` atau `/screenshot`.
+- `/hilang` menggabungkan bunyi + lokasi + foto.
+
+## Kuota menipis
+
+- `/hematdata on` — foto/video/rekaman ditahan sampai ada Wi-Fi; SMS, lokasi, dan notifikasi tetap jalan.
+- Cek sisa kuota? Fitur ini tidak membaca paket data; yang ditahan hanya media.
+
+## Anak pasang/hapus aplikasi
+
+- Tidak perlu perintah: bot otomatis mengabari nama aplikasi + nama paket saat ada pemasangan/penghapusan.
+- Daftar aplikasi terpasang: `/apps` (atau `/apps 50`).
+
+## HP restart / service mati
+
+- Biasanya service hidup sendiri; owner dapat kabar berisi perkiraan jam berhentinya.
+- Cek dengan `/alive`; kalau perlu paksa pulih, kirim `/sembuh`.
+- Di Setup, tombol **Anti-kill & Autostart** + **Tes anti-mati** membantu memastikan pemulihan benar-benar jalan.

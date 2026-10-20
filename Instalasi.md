@@ -30,13 +30,17 @@
    - Di Android 13+ aktifkan dulu **Izinkan setelan terbatas** seperti langkah 5. Di Oppo/Realme/OnePlus/ColorOS dan sebagian Xiaomi/HyperOS masih ada pemblokir kedua: **Opsi pengembang → Nonaktifkan pemantauan izin**.
 7. Tap **Anti-kill & Autostart**: izinkan autostart merek HP (Xiaomi/Oppo/Vivo/Huawei/Samsung/dll), matikan batasan baterai (unrestricted), dan izinkan **tampil di atas aplikasi lain**. Nyalakan Device Admin kalau perlu proteksi uninstall. Setelah itu tap **Tes anti-mati** untuk membuktikan service bisa hidup lagi sendiri.
 8. Kalau mau ringkasan pemakaian layar (`/layar`), tap **Screen time access** lalu aktifkan untuk app ini.
-9. Tap **Enable monitoring**, selesai. Cek via **Send Status Now**.
-10. Opsional: buat backup setelan lewat tombol di Setup (file `.redeyebak` terenkripsi PIN) supaya pindah HP tidak perlu ketik ulang token. Backup kini menyertakan owner ID; restore lewat Setup hanya mengisi form (owner diterapkan saat **Save**), tetap tap **Save**. Untuk mengganti token/Chat ID/owner dari jarak jauh, kirim `/pulihkan` dari private chat owner lalu ikuti [[Perintah#Pulihkan setelan lewat bot]].
+9. Tap **Cek kesehatan perangkat** untuk ringkasan izin/status; dialognya punya jalan pintas ke perbaikan izin dan anti-mati.
+10. Tap **Enable monitoring**, selesai. Cek via **Send Status Now**.
+11. Opsional: buat backup setelan lewat tombol di Setup (file `.redeyebak` terenkripsi PIN) supaya pindah HP tidak perlu ketik ulang token. Backup menyertakan owner ID; restore lewat Setup hanya mengisi form (owner diterapkan saat **Save**), tetap tap **Save**. Untuk mengganti token/Chat ID/owner dari jarak jauh, kirim `/pulihkan` dari private chat owner lalu ikuti [[Perintah#Pulihkan setelan lewat bot]].
+12. Opsional: tap **Kode restore ketat** dan nyalakan switch kalau `/pulihkan` mau mewajibkan kode 6 digit dari perangkat.
+
+Masking OTP/bank nyala secara default. Ubah lewat `/notif otp on|off|status`.
 
 ## 5. Pairing owner (wajib untuk perintah)
 
 1. Di status Setup ada kode pairing 6 digit + Chat ID. Kode berlaku 24 jam; buka Setup lagi kalau sudah kedaluwarsa.
-2. Dari Telegram kamu (private chat dengan bot), kirim `/start <chat ID> <kode>`.
+2. Tap **Salin link pairing**, lalu buka link `https://t.me/<bot>?start=<chat>_<kode>` dari akun Telegram owner. Alternatif lama: kirim `/start <chat ID> <kode>` dari private chat.
 3. Bot balas owner tertaut. Mulai sekarang perintah owner hanya jalan dari kamu.
 
 ## 6. Update versi

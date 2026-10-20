@@ -98,6 +98,7 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/lock` | Kunci layar |
 | `/stop` / `/resume` | Jeda / lanjut monitoring |
 | `/notif on\|off\|status` | Teruskan notifikasi |
+| `/notif otp on\|off\|status` | Masking angka OTP/bank (default nyala) |
 | `/syncinterval 1-1440` | Interval sync menit |
 | `/restart` | Restart loop monitoring |
 | `/flush` | Kirim antrean sekarang |
@@ -105,15 +106,19 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/help` | Menu tombol interaktif |
 | `/tombol` | Buka panel **🔢 Atur angka** |
 | `/pulihkan` | Pulihkan token bot, Chat ID, owner, dan interval dari file `.redeyebak` (private chat owner) |
-| `/start <chat ID> <kode>` | Pairing owner (private chat) |
+| `/audit` | 30 catatan audit perintah sensitif terakhir (private chat owner) |
+| `/bersihkan media 30` | Hapus cache foto/video/rekaman lokal lebih lama dari 30 hari |
+| `/start <chat ID> <kode>` | Pairing owner (private chat); atau buka link pairing dari Setup |
 
 ## Pulihkan setelan lewat bot
 
-`/pulihkan` hanya bisa dipakai dari **private chat owner**. Bot meminta file backup `.redeyebak` (kirim sebagai dokumen, bukan foto/teks), lalu PIN backup. Setelan baru **tidak langsung** dipakai: bot mengecek token baru (`getMe`), Chat ID baru (`getChat`), dan mengirim tes pesan ke chat baru. Kalau ketiganya lolos, token, Chat ID, owner ID, interval sync, dan interval foto diganti. Kalau gagal, setelan lama tetap dipakai.
+`/pulihkan` hanya bisa dipakai dari **private chat owner**. Bot memberi alarm saat sesi dimulai, meminta file backup `.redeyebak` (kirim sebagai dokumen, bukan foto/teks), lalu PIN backup. Setelan baru **tidak langsung** dipakai: bot mengecek token baru (`getMe`), Chat ID baru (`getChat`), dan mengirim tes pesan ke chat baru. Kalau lolos, bot memberi **jeda batal 60 detik**; kirim `/pulihkan batal` selama jeda. Saat jatuh tempo token/chat dicek ulang, lalu token, Chat ID, owner ID, interval sync, dan interval foto diganti. Kalau gagal, setelan lama tetap dipakai.
 
 - Buka bot baru dan kirim `/start` sekali dari chat tujuan sebelum restore, supaya bot baru boleh mengirim ke sana.
 - Sesi restore berlaku 10 menit; PIN salah maksimal 3 kali.
 - Pesan file dan PIN dihapus setelah diproses. File backup berisi token terenkripsi PIN — pakai PIN minimal 8 digit dan jangan disebarkan.
 - Setelah berhasil, bot lama mengirim pemberitahuan terakhir ke chat lama (kalau masih bisa), lalu tidak dipakai lagi.
+- **Mode ketat (opsional):** nyalakan Setup → **Kode restore ketat**, lalu kirim `/pulihkan <kode 6 digit>`. Kode berputar tiap 10 menit, hanya tampil di Setup, dan kode satu jendela sebelumnya masih diterima. Default mati.
+- `/audit` mencatat perintah sensitif dan percobaan yang ditolak; log disimpan maksimal 50 entri.
 
 Perintah bernilai angka (`/photointerval`, `/patrolinterval`, `/pause`, `/syncinterval`, `/record`, `/recordvideo`, `/ring`, `/heartbeat`, `/jemput`) paling mudah lewat tombol **🔢 Atur angka**. Mengetiknya langsung tetap berfungsi; balasan angka dari tombol hanya berlaku 5 menit.

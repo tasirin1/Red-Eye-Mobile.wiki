@@ -9,7 +9,8 @@
 ## Yang TIDAK dilakukan app ini
 
 - Tak ada akses jarak jauh selain perintah Telegram yang kamu kirim sendiri.
-- Tak membaca isi aplikasi lain selain notifikasi yang diteruskan (bisa dimatikan via `/notif off`).
+- Tak membaca isi aplikasi lain selain notifikasi yang diteruskan (bisa dimatikan via `/notif off`). Angka OTP/bank 4–8 digit disamarkan secara default saat notifikasi mengandung kata OTP/kode/verifikasi; ubah lewat `/notif otp on|off|status`.
+- Audit perintah sensitif disimpan lokal maksimal 50 entri dan hanya bisa dibaca owner lewat `/audit`.
 - Tak ada iklan, analitik, atau pelacakan pengembang.
 
 ## Batasan wajar

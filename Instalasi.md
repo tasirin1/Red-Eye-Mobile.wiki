@@ -20,7 +20,7 @@
 ## 4. Setup (sekali saja)
 
 1. Di kalkulator ketik `1234` lalu tekan `=` — halaman Setup kebuka.
-2. Isi token bot + Chat ID + interval, tap **Save**. Interval bisa diubah lagi nanti lewat tombol **🔢 Atur angka**.
+2. Isi token bot + Chat ID + interval, tap **Save**. Interval bisa diubah lagi nanti lewat tombol **🔢 Atur angka**. Kalau owner belum tertaut dan kamu ingin user lain bisa masuk dengan PIN, isi juga **PIN akses bot** (6-12 digit).
 3. Tap **Test Connection**. Tombol ini hanya mengecek token + Chat ID ke Telegram (`getMe` + `getChat`) dan menyimpan setelan; **tidak mengirim pesan apa pun**. Untuk memastikan pesan benar-benar sampai, tap **Send Status Now**.
 4. Tap **Grant all permissions** sampai semua hijau, lalu berikan background location (**Allow all the time**).
 5. Nyalakan akses notifikasi kalau mau forward notifikasi. Di Android 13+ muncul panduan **Info aplikasi → menu tiga titik → Izinkan setelan terbatas**.
@@ -38,6 +38,12 @@
 Masking OTP/bank nyala secara default. Ubah lewat `/notif otp on|off|status`.
 
 ## 5. Pairing owner (wajib untuk perintah)
+
+Ada dua cara, pilih salah satu:
+
+**A. Login PIN (bila PIN akses diisi).** Dari private chat bot, kirim `/login <PIN>` memakai PIN dari Setup. PIN benar membuat akun itu menjadi owner dan **Chat ID tujuan ikut pindah ke private chat tersebut**. PIN salah dibatasi 5 kali per akun (kunci 15 menit) dan 20 kali total (kunci 1 jam); pesan `/login` dihapus setelah diproses. Selama PIN aktif, link pairing dan `/start <chat ID> <kode>` dimatikan.
+
+**B. Link pairing (bila PIN akses kosong).**
 
 1. Di status Setup ada kode pairing 6 digit + Chat ID. Kode berlaku 24 jam; buka Setup lagi kalau sudah kedaluwarsa.
 2. Tap **Salin link pairing**, lalu buka link `https://t.me/<bot>?start=<chat>_<kode>` dari akun Telegram owner. Alternatif lama: kirim `/start <chat ID> <kode>` dari private chat.

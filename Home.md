@@ -18,7 +18,7 @@ Repo: [tasirin1/Red-Eye-Mobile](https://github.com/tasirin1/Red-Eye-Mobile) · R
 
 ## Catatan
 
-- Wiki ini mengikuti rilis terbaru (ditulis saat `v1.6.405`); detail bisa berubah antar versi.
+- Wiki ini mengikuti rilis terbaru (ditulis saat `v1.6.406`); detail bisa berubah antar versi.
 - Panduan singkat juga ada di [`README.md`](https://github.com/tasirin1/Red-Eye-Mobile#readme) repo.
 - Menu tombol di Telegram: buka `/help`, lalu pilih kategori. Tiap kategori diakhiri tombol **🏠 Menu utama**.
 

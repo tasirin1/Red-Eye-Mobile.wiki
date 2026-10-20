@@ -43,6 +43,10 @@ SMS/panggilan dari nomor tak ada di kontak dilabeli `🆕 Nomor baru`; nomor yan
 
 `/waspada` nilai 0–100 dari watch hit, nomor baru, begadang, dan posisi luar rumah. Tiap pagi otomatis alert bila aktivitas 23–05 >10.
 
+## 🔐 Login PIN saat owner kosong
+
+Isi **PIN akses bot** (6-12 digit) di Setup. Selama owner belum tertaut, user lain bisa mengirim `/login <PIN>` dari private chat; PIN benar menjadikan akun itu owner dan mengganti Chat ID tujuan ke chat tersebut. PIN salah dibatasi 5 kali per akun dan 20 kali total. PIN tidak ikut backup, dan link pairing otomatis nonaktif selama PIN dipakai.
+
 ## 🩺 Sentinel & pemulihan otomatis
 
 - Otomatis kabari owner bila: data sepi >48 jam, lokasi gagal 5x beruntun, antrean ≥50, izin dicabut, baterai <15%. Throttle 12–24 jam biar tak spam.

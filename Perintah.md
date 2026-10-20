@@ -1,6 +1,6 @@
 # Perintah Telegram
 
-Semua perintah owner — kirim dari akun yang sudah pairing (lihat [[Instalasi]]). Rincian sensitif (`/home`, `/school`, `/jampulang`, `/watch`, `/watchnomor` status) hanya dijawab via **private chat**.
+Semua perintah owner — kirim dari akun yang sudah pairing (lihat [[Instalasi]]). Bila owner belum tertaut dan **PIN akses bot** diisi di Setup, login dulu dengan `/login <PIN>` dari private chat. Rincian sensitif (`/home`, `/school`, `/jampulang`, `/watch`, `/watchnomor` status) hanya dijawab via **private chat**.
 
 ## Menu tombol (disarankan)
 
@@ -105,10 +105,11 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/clearqueue` | Buang antrean |
 | `/help` | Menu tombol interaktif |
 | `/tombol` | Buka panel **🔢 Atur angka** |
+| `/login <PIN>` | Login saat owner belum tertaut; PIN dari Setup, lalu chat pengirim menjadi owner + tujuan pemantauan |
 | `/pulihkan` | Pulihkan token bot, Chat ID, owner, dan interval dari file `.redeyebak` (private chat owner) |
 | `/audit` | 30 catatan audit perintah sensitif terakhir (private chat owner) |
 | `/bersihkan media 30` | Hapus cache foto/video/rekaman lokal lebih lama dari 30 hari |
-| `/start <chat ID> <kode>` | Pairing owner (private chat); atau buka link pairing dari Setup |
+| `/start <chat ID> <kode>` | Pairing owner (private chat) saat PIN akses kosong; atau buka link pairing dari Setup |
 
 ## Pulihkan setelan lewat bot
 

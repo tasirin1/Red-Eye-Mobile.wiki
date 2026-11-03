@@ -18,9 +18,10 @@ Repo: [tasirin1/Red-Eye-Mobile](https://github.com/tasirin1/Red-Eye-Mobile) · R
 
 ## Catatan
 
-- Wiki ini mengikuti rilis terbaru (ditulis saat `v1.6.407`); detail bisa berubah antar versi.
+- Wiki ini mengikuti rilis terbaru (ditulis saat `v1.6.595`); detail bisa berubah antar versi.
 - Panduan singkat juga ada di [`README.md`](https://github.com/tasirin1/Red-Eye-Mobile#readme) repo.
 - Menu tombol di Telegram: buka `/help`, lalu pilih kategori. Tiap kategori diakhiri tombol **🏠 Menu utama**.
+- Setelan on/off (notifikasi, patroli, mode malam, proteksi, hemat data, dll) berupa **saklar** di menu Komunikasi & Pengawasan: label tombol menunjukkan keadaan sekarang, ketuk sekali untuk membalik — tak perlu mengetik perintah.
 
 ## Catatan hukum
 

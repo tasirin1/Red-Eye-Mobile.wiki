@@ -4,19 +4,20 @@ Semua perintah owner — kirim dari akun yang sudah pairing (lihat [[Instalasi]]
 
 ## Menu tombol (disarankan)
 
-Kirim `/help` untuk membuka menu interaktif. Menu utama berisi tombol cepat (Foto, Layar, Lokasi, Status, Baterai, Darurat) dan pintu kategori:
+Kirim `/help` untuk membuka menu interaktif. Menu utama berisi tombol cepat (Foto, Tangkap layar, Lokasi, Status, Baterai, Darurat) dan pintu kategori:
 
 | Kategori | Isi |
 |----------|-----|
 | **📷 Media** | Foto, tangkap layar, pilih kamera depan/belakang, rekam audio/video |
-| **📱 Komunikasi** | Panggilan, SMS terakhir, kirim SMS, SMS tertunda, notifikasi, cari kontak, riwayat nomor |
-| **🗺️ Lokasi & jejak** | Lokasi, jejak hari ini, jemput, kendara, geofence rumah/sekolah |
-| **ℹ️ Info & data** | Status, ringkas, baterai, uptime, versi, izin, penyimpanan, aplikasi, pemakaian layar, sinyal hidup, uji anti-mati |
-| **🛡️ Pengawasan** | Patroli, mode malam, awasi kata/nomor, jam pulang, hemat data, kewaspadaan, HP hilang, pemulihan |
-| **⚙️ Alat & kontrol** | Jeda/lanjut, kunci, bunyi, kirim/buang antrean, restart, hentikan, atur angka, pulihkan setelan |
-| **🔢 Atur angka** | Interval foto/patroli/sinkron, jeda foto, rekam audio/video, bunyi, denyut kabar, jemput |
+| **📱 Komunikasi** | Panggilan, SMS terakhir, kirim SMS, SMS tertunda, saklar notifikasi & masking OTP, notifikasi terakhir, cari kontak, riwayat nomor |
+| **🗺️ Lokasi & jejak** | Lokasi, jejak 24 jam, jemput, kendara, geofence rumah/sekolah |
+| **ℹ️ Info & data** | Status, ringkas, baterai, uptime, versi, izin, penyimpanan, aplikasi, pemakaian layar, sinyal hidup, uji anti-mati, audit |
+| **🛡️ Pengawasan** | Saklar patroli, mode malam, alert app, pantau app, proteksi, hemat data; awasi kata/nomor, jam pulang, kewaspadaan, HP hilang, pemulihan |
+| **⚙️ Alat & kontrol** | Jeda/lanjut, kunci, bunyi, kirim/buang antrean, restart, hentikan, bersihkan media, pulihkan setelan, logout owner |
 
 Tiap kategori diakhiri tombol **🏠 Menu utama**. Perpindahan tampilan mengedit pesan menu yang sama, jadi riwayat chat tidak menumpuk. Tombol **🤳 Pakai kamera depan** / **📷 Pakai kamera belakang** hanya memilih lensa untuk foto berikutnya. Tombol yang butuh isian membalas prompt; balas nilainya, atau balas `help` (`bantuan`/`cara`/`?`) untuk keterangan tombol itu.
+
+**Saklar on/off:** setelan biner di menu Komunikasi & Pengawasan berupa satu tombol saklar berlabel keadaan sekarang — mis. `🔔 Notifikasi: NYALA 🟢`. Ketuk sekali untuk membalik (label langsung berubah di tempat) — sama persis dengan mengetik `/notif off`, tanpa mengetik. Yang tersedia sebagai saklar: notifikasi, masking OTP, patroli, mode malam, alert app, pantau app, proteksi, hemat data.
 
 Tombol pada pesan lama tetap berfungsi. Kalau tombol terasa "kedaluwarsa", ketuk lagi — bot mengirim menu baru.
 
@@ -51,7 +52,7 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/screenshot` | Screenshot layar (butuh izin di Setup) |
 | `/location` | Lokasi sekarang + jarak dari laporan terakhir |
 | `/record 5-600` | Rekam audio (detik) |
-| `/recordvideo 5-180` | Rekam video (detik) |
+| `/recordvideo 5-167` | Rekam video (detik) |
 | `/photointerval 0-60` | Interval foto menit (`0` = manual) |
 | `/pause menit` | Jeda foto sementara (1–480) |
 | `/patrol on\|off` | Patroli foto + lokasi otomatis |
@@ -86,6 +87,9 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/jampulang HH:MM\|off` | Alert lewat jam malam masih di luar rumah |
 | `/jemput [50-5000\|off]` | Kabari sekali saat dekat rumah (butuh `/home`) |
 | `/kendara on\|off\|status` | Kabar berkendara |
+| `/appalert on\|off\|status` | Alert aplikasi dibuka (termasuk tengah malam), dipasang, dihapus |
+| `/pantauapp on\|off\|status\|daftar\|tambah <app>\|hapus <app>` | Pantau pemakaian aplikasi tertentu |
+| `/lindungi on\|off\|status` | Proteksi tamper: blokir perubahan setelan sensitif HP |
 | `/hematdata on\|off\|status` | Tahan foto/video/rekaman sampai Wi-Fi |
 | `/heartbeat 1-48\|0` | Kabar "masih hidup" tiap N jam (`0` = mati) |
 
@@ -104,11 +108,10 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/flush` | Kirim antrean sekarang |
 | `/clearqueue` | Buang antrean |
 | `/help` | Menu tombol interaktif |
-| `/tombol` | Buka panel **🔢 Atur angka** |
 | `/login <PIN>` | Login saat owner belum tertaut; PIN dari Setup, lalu chat pengirim menjadi owner + tujuan pemantauan |
 | `/logout` | Cabut sesi owner (private chat owner + PIN aktif); perintah owner terkunci sampai `/login <PIN>` lagi |
 | `/pulihkan` | Pulihkan token bot, Chat ID, owner, dan interval dari file `.redeyebak` (private chat owner) |
-| `/audit` | 30 catatan audit perintah sensitif terakhir (private chat owner) |
+| `/audit` | Catatan audit perintah sensitif terakhir, maks 50 entri (private chat owner) |
 | `/bersihkan media 30` | Hapus cache foto/video/rekaman lokal lebih lama dari 30 hari |
 | `/start <chat ID> <kode>` | Pairing owner (private chat) saat PIN akses kosong; atau buka link pairing dari Setup |
 
@@ -123,4 +126,4 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 - **Mode ketat (opsional):** nyalakan Setup → **Kode restore ketat**, lalu kirim `/pulihkan <kode 6 digit>`. Kode berputar tiap 10 menit, hanya tampil di Setup, dan kode satu jendela sebelumnya masih diterima. Default mati.
 - `/audit` mencatat perintah sensitif dan percobaan yang ditolak; log disimpan maksimal 50 entri.
 
-Perintah bernilai angka (`/photointerval`, `/patrolinterval`, `/pause`, `/syncinterval`, `/record`, `/recordvideo`, `/ring`, `/heartbeat`, `/jemput`) paling mudah lewat tombol **🔢 Atur angka**. Mengetiknya langsung tetap berfungsi; balasan angka dari tombol hanya berlaku 5 menit.
+Perintah bernilai angka (`/photointerval`, `/patrolinterval`, `/pause`, `/syncinterval`, `/record`, `/recordvideo`, `/ring`, `/heartbeat`, `/jemput`) bisa diketik lengkap dengan nilainya, atau ketik perintahnya saja — bot akan meminta nilainya; balas angka dalam 5 menit. Sebagian juga punya tombol prompt di kategori: rekam audio/video di **📷 Media**, jemput di **🗺️ Lokasi & jejak**, bunyi HP di **⚙️ Alat & kontrol**.

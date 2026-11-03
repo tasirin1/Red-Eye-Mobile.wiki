@@ -20,7 +20,7 @@
 ## 4. Setup (sekali saja)
 
 1. Di kalkulator ketik `1234` lalu tekan `=` — halaman Setup kebuka.
-2. Isi token bot + Chat ID + interval, tap **Save**. Interval bisa diubah lagi nanti lewat tombol **🔢 Atur angka**. Kalau owner belum tertaut dan kamu ingin user lain bisa masuk dengan PIN, isi juga **PIN akses bot** (6-12 digit).
+2. Isi token bot + Chat ID + interval, tap **Save**. Interval bisa diubah lagi nanti lewat perintah bot (ketik perintahnya saja, mis. `/syncinterval`, lalu bot meminta nilainya). Kalau owner belum tertaut dan kamu ingin user lain bisa masuk dengan PIN, isi juga **PIN akses bot** (6-12 digit).
 3. Tap **Test Connection**. Tombol ini hanya mengecek token + Chat ID ke Telegram (`getMe` + `getChat`) dan menyimpan setelan; **tidak mengirim pesan apa pun**. Untuk memastikan pesan benar-benar sampai, tap **Send Status Now**.
 4. Tap **Grant all permissions** sampai semua hijau, lalu berikan background location (**Allow all the time**).
 5. Nyalakan akses notifikasi kalau mau forward notifikasi. Di Android 13+ muncul panduan **Info aplikasi → menu tiga titik → Izinkan setelan terbatas**.

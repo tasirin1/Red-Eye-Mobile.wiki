@@ -7,7 +7,7 @@ Awasi kata berbahaya (`judi,pinjol,bully,...`, maks 10 kata, min 3 huruf). Tiap 
 - dilabeli `⚠️ Watch: <kata>`,
 - notifikasi prioritas langsung terkirim (lewati batch).
 
-## 📵 Watch nomor — `/watchnomor 0812,...|status|off`
+## 📵 Watch nomor — `/watchnumber 0812,...|status|off`
 
 Awasi nomor tertentu (maks 10, min 7 digit, cocok lintas format `08...`/`628...`). SMS/panggilan dari nomor itu dilabeli `🚨 Nomor diawasi` dan dihitung di digest.
 
@@ -17,9 +17,9 @@ Awasi nomor tertentu (maks 10, min 7 digit, cocok lintas format `08...`/`628...`
 - Alert sekali tiap **masuk/keluar** area. Contoh: `/home -6.2,106.8,200`.
 - Pengecekan tetap jalan walau patroli sedang mati.
 
-## 🌙 Jam malam & jam sekolah — `/jampulang HH:MM|off`
+## 🌙 Jam malam & jam sekolah — `/curfew HH:MM|off`
 
-- Alert 1x/hari bila lewat jam malam masih di luar rumah. Contoh: `/jampulang 21:30`.
+- Alert 1x/hari bila lewat jam malam masih di luar rumah. Contoh: `/curfew 21:30`.
 - Mode malam (`/night`, default nyala) menyunyikan foto + patroli 23:00–05:00; SMS/panggilan/notifikasi tetap masuk.
 - Otomatis juga cek jam sekolah (Senin–Jumat 08:00–16:00 di luar area sekolah).
 - Bila posisi basi, dicek ulang via GPS (maks tiap 30 menit, hanya di jam jaga).
@@ -28,8 +28,8 @@ Awasi nomor tertentu (maks 10, min 7 digit, cocok lintas format `08...`/`628...`
 
 - Otomatis: ringkasan tiap 6 jam + ringkasan harian tiap jam 21:00+.
 - `/digest` — 24 jam terakhir: SMS/panggilan, kontak teratas, watch hit, antrean, baterai.
-- `/minggu` — 7 hari: top kontak, jam tersibuk, begadang (23–05), watch hit.
-- `/layar [1-24]` — aplikasi paling banyak memakai layar (butuh Screen time access).
+- `/weekly` — 7 hari: top kontak, jam tersibuk, begadang (23–05), watch hit.
+- `/screentime [1-24]` — aplikasi paling banyak memakai layar (butuh Screen time access).
 
 ## 🆕 Nomor baru & frekuensi
 
@@ -37,11 +37,11 @@ SMS/panggilan dari nomor tak ada di kontak dilabeli `🆕 Nomor baru`; nomor yan
 
 ## 👣 Jejak & jemput
 
-`/jejak` tampilkan 24 titik terakhir + tautan rute. `/jemput 500` (butuh `/home`) kabari sekali saat anak dalam radius, lalu mati sendiri.
+`/track` tampilkan 24 titik terakhir + tautan rute. `/pickup 500` (butuh `/home`) kabari sekali saat anak dalam radius, lalu mati sendiri.
 
 ## 🛡️ Skor waspada & begadang
 
-`/waspada` nilai 0–100 dari watch hit, nomor baru, begadang, dan posisi luar rumah. Tiap pagi otomatis alert bila aktivitas 23–05 >10.
+`/alertness` nilai 0–100 dari watch hit, nomor baru, begadang, dan posisi luar rumah. Tiap pagi otomatis alert bila aktivitas 23–05 >10.
 
 ## 🔐 Login PIN saat owner kosong
 
@@ -53,7 +53,7 @@ Saat sudah login, `/logout` dari private chat owner (atau tombol **🚪 Logout o
 
 - Otomatis kabari owner bila: data sepi >48 jam, lokasi gagal 5x beruntun, antrean ≥50, izin dicabut, baterai <15%. Throttle 12–24 jam biar tak spam.
 - Deteksi "hidup tapi bisu": kalau >90 menit tak ada kiriman padahal antrean ada dan jaringan normal, service memulihkan sendiri bertahap tiap 45 menit (putar antrean → bersihkan webhook + daftar menu → hidupkan ulang loop) lalu mengabari hasilnya.
-- `/sembuh` menjalankan pemulihan penuh kapan pun. `/alive` dan `/cekmati` untuk memastikan service serta anti-mati bekerja.
+- `/recover` menjalankan pemulihan penuh kapan pun. `/alive` dan `/checkdead` untuk memastikan service serta anti-mati bekerja.
 
 ## 📦 Kabar aplikasi
 
@@ -65,4 +65,4 @@ Begitu ada aplikasi dipasang (bukan bawaan sistem) atau dihapus di HP anak, owne
 - Lokasi tak dikirim ulang bila <100 m dari terakhir. Foto gelap/duplikat dilewati.
 - Baterai ≤15% dan tidak di-charge: interval foto dilipatgandakan dan patroli diliburkan sementara, dengan kabar saat mulai dan normal.
 - Tugas kirim dibatasi (maks 3 antre + 1 jalan): offline lama tak numpuk puluhan jadwal.
-- `/hematdata on`: foto/video/rekaman hanya dikirim saat tidak memakai kuota (Wi-Fi); SMS/lokasi/notifikasi tetap jalan.
+- `/datasaver on`: foto/video/rekaman hanya dikirim saat tidak memakai kuota (Wi-Fi); SMS/lokasi/notifikasi tetap jalan.

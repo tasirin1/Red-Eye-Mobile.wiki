@@ -1,6 +1,6 @@
 # Perintah Telegram
 
-Semua perintah owner — kirim dari akun yang sudah pairing (lihat [[Instalasi]]). Bila owner belum tertaut dan **PIN akses bot** diisi di Setup, login dulu dengan `/login <PIN>` dari private chat. Rincian sensitif (`/home`, `/school`, `/jampulang`, `/watch`, `/watchnomor` status) hanya dijawab via **private chat**.
+Semua perintah owner — kirim dari akun yang sudah pairing (lihat [[Instalasi]]). Bila owner belum tertaut dan **PIN akses bot** diisi di Setup, login dulu dengan `/login <PIN>` dari private chat. Rincian sensitif (`/home`, `/school`, `/curfew`, `/watch`, `/watchnumber` status) hanya dijawab via **private chat**.
 
 ## Menu tombol (disarankan)
 
@@ -17,7 +17,7 @@ Kirim `/help` untuk membuka menu interaktif. Menu utama berisi tombol cepat (Fot
 
 Tiap kategori diakhiri tombol **🏠 Menu utama**. Perpindahan tampilan mengedit pesan menu yang sama, jadi riwayat chat tidak menumpuk. Tombol **🤳 Pakai kamera depan** / **📷 Pakai kamera belakang** hanya memilih lensa untuk foto berikutnya. Tombol yang butuh isian membalas prompt; balas nilainya, atau balas `help` (`bantuan`/`cara`/`?`) untuk keterangan tombol itu.
 
-**Saklar on/off:** setelan biner di menu Komunikasi & Pengawasan berupa satu tombol saklar berlabel keadaan sekarang — mis. `🔔 Notifikasi: NYALA 🟢`. Ketuk sekali untuk membalik (label langsung berubah di tempat) — sama persis dengan mengetik `/notif off`, tanpa mengetik. Yang tersedia sebagai saklar: notifikasi, masking OTP, patroli, mode malam, alert app, pantau app, proteksi, hemat data.
+**Saklar on/off:** setelan biner di menu Komunikasi & Pengawasan berupa satu tombol saklar berlabel keadaan sekarang — mis. `🔔 Notifikasi: NYALA 🟢`. Ketuk sekali untuk membalik (label langsung berubah di tempat) — sama persis dengan mengetik `/notify off`, tanpa mengetik. Yang tersedia sebagai saklar: notifikasi, masking OTP, patroli, mode malam, alert app, pantau app, proteksi, hemat data.
 
 Tombol pada pesan lama tetap berfungsi. Kalau tombol terasa "kedaluwarsa", ketuk lagi — bot mengirim menu baru.
 
@@ -29,9 +29,9 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 
 | Perintah | Fungsi |
 |----------|--------|
-| `/darurat` | Lokasi + foto + baterai + antrean sekaligus (tembus jeda) |
+| `/emergency` | Lokasi + foto + baterai + antrean sekaligus (tembus jeda) |
 | `/status` | Status monitoring |
-| `/ringkas` | Status + baterai + antrean + izin sekaligus |
+| `/brief` | Status + baterai + antrean + izin sekaligus |
 | `/battery` | Level baterai |
 | `/uptime` | Lama service jalan |
 | `/version` | Versi app + HP |
@@ -40,8 +40,8 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/log` | Log error terakhir |
 | `/ping [camera\|location]` | Cek delay bot |
 | `/alive` | Bukti service masih hidup |
-| `/cekmati` | Uji pemulihan anti-mati |
-| `/sembuh` | Pemulihan penuh sekarang |
+| `/checkdead` | Uji pemulihan anti-mati |
+| `/recover` | Pemulihan penuh sekarang |
 
 ## Foto, layar, lokasi, rekam
 
@@ -57,8 +57,8 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/pause menit` | Jeda foto sementara (1–480) |
 | `/patrol on\|off` | Patroli foto + lokasi otomatis |
 | `/patrolinterval 5-180` | Interval patroli menit |
-| `/night on\|off` | Sunyi 23:00–05:00 (foto+patroli berhenti; SMS/panggilan/notif tetap) |
-| `/layar [1-24]` | Pemakaian layar per aplikasi (jam, bawaan 24) |
+| `/night on\|off` | Sunyi 23:00–05:00 (foto+patroli berhenti; SMS/panggilan/notify tetap) |
+| `/screentime [1-24]` | Pemakaian layar per aplikasi (jam, bawaan 24) |
 
 ## Riwayat & laporan
 
@@ -66,31 +66,31 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 |----------|--------|
 | `/lastcalls` | 5 panggilan terakhir |
 | `/lastsms` | 5 SMS terakhir |
-| `/lastnotif` | Notifikasi terakhir |
+| `/lastnotify` | Notifikasi terakhir |
 | `/history nomor` | Call + SMS per nomor (min 7 digit) |
 | `/contacts nama` | Cari kontak |
 | `/apps [N]` | Daftar aplikasi (5–50, default 30) |
 | `/digest` | Ringkasan harian sekarang |
-| `/minggu` | Laporan 7 hari |
-| `/jejak` | Jejak lokasi + rute peta |
-| `/waspada` | Skor kewaspadaan 0–100 |
-| `/hilang` | Bunyi + lokasi + foto |
+| `/weekly` | Laporan 7 hari |
+| `/track` | Jejak lokasi + rute peta |
+| `/alertness` | Skor kewaspadaan 0–100 |
+| `/lost` | Bunyi + lokasi + foto |
 
 ## Pengawasan & geofence
 
 | Perintah | Fungsi |
 |----------|--------|
 | `/watch kata1,kata2\|status\|off` | Awasi kata di SMS/notifikasi (maks 10) |
-| `/watchnomor 0812,...\|status\|off` | Awasi nomor (maks 10, lintas format) |
+| `/watchnumber 0812,...\|status\|off` | Awasi nomor (maks 10, lintas format) |
 | `/home lat,lon,radius\|status\|off` | Geofence rumah (radius 50–5000 m) |
 | `/school lat,lon,radius\|status\|off` | Geofence sekolah |
-| `/jampulang HH:MM\|off` | Alert lewat jam malam masih di luar rumah |
-| `/jemput [50-5000\|off]` | Kabari sekali saat dekat rumah (butuh `/home`) |
-| `/kendara on\|off\|status` | Kabar berkendara |
+| `/curfew HH:MM\|off` | Alert lewat jam malam masih di luar rumah |
+| `/pickup [50-5000\|off]` | Kabari sekali saat dekat rumah (butuh `/home`) |
+| `/driving on\|off\|status` | Kabar berkendara |
 | `/appalert on\|off\|status` | Alert aplikasi dibuka (termasuk tengah malam), dipasang, dihapus |
-| `/pantauapp on\|off\|status\|daftar\|tambah <app>\|hapus <app>` | Pantau pemakaian aplikasi tertentu |
-| `/lindungi on\|off\|status` | Proteksi tamper: blokir perubahan setelan sensitif HP |
-| `/hematdata on\|off\|status` | Tahan foto/video/rekaman sampai Wi-Fi |
+| `/appwatch on\|off\|status\|daftar\|tambah <app>\|hapus <app>` | Pantau pemakaian aplikasi tertentu |
+| `/protect on\|off\|status` | Proteksi tamper: blokir perubahan setelan sensitif HP |
+| `/datasaver on\|off\|status` | Tahan foto/video/rekaman sampai Wi-Fi |
 | `/heartbeat 1-48\|0` | Kabar "masih hidup" tiap N jam (`0` = mati) |
 
 ## Kontrol HP & bot
@@ -101,8 +101,8 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/ring [5-60]` | Bunyikan HP (detik) |
 | `/lock` | Kunci layar |
 | `/stop` / `/resume` | Jeda / lanjut monitoring |
-| `/notif on\|off\|status` | Teruskan notifikasi |
-| `/notif otp on\|off\|status` | Masking angka OTP/bank (default nyala) |
+| `/notify on\|off\|status` | Teruskan notifikasi |
+| `/notify otp on\|off\|status` | Masking angka OTP/bank (default nyala) |
 | `/syncinterval 1-1440` | Interval sync menit |
 | `/restart` | Restart loop monitoring |
 | `/flush` | Kirim antrean sekarang |
@@ -110,20 +110,20 @@ Kata sehari-hari (khusus private chat owner): `dimana`, `lokasi`, `posisi` → l
 | `/help` | Menu tombol interaktif |
 | `/login <PIN>` | Login saat owner belum tertaut; PIN dari Setup, lalu chat pengirim menjadi owner + tujuan pemantauan |
 | `/logout` | Cabut sesi owner (private chat owner + PIN aktif); perintah owner terkunci sampai `/login <PIN>` lagi |
-| `/pulihkan` | Pulihkan token bot, Chat ID, owner, dan interval dari file `.redeyebak` (private chat owner) |
+| `/restore` | Pulihkan token bot, Chat ID, owner, dan interval dari file `.redeyebak` (private chat owner) |
 | `/audit` | Catatan audit perintah sensitif terakhir, maks 50 entri (private chat owner) |
-| `/bersihkan media 30` | Hapus cache foto/video/rekaman lokal lebih lama dari 30 hari |
+| `/cleanup media 30` | Hapus cache foto/video/rekaman lokal lebih lama dari 30 hari |
 | `/start <chat ID> <kode>` | Pairing owner (private chat) saat PIN akses kosong; atau buka link pairing dari Setup |
 
 ## Pulihkan setelan lewat bot
 
-`/pulihkan` hanya bisa dipakai dari **private chat owner**. Bot memberi alarm saat sesi dimulai, meminta file backup `.redeyebak` (kirim sebagai dokumen, bukan foto/teks), lalu PIN backup. Setelan baru **tidak langsung** dipakai: bot mengecek token baru (`getMe`), Chat ID baru (`getChat`), dan mengirim tes pesan ke chat baru. Kalau lolos, bot memberi **jeda batal 60 detik**; kirim `/pulihkan batal` selama jeda. Saat jatuh tempo token/chat dicek ulang, lalu token, Chat ID, owner ID, interval sync, dan interval foto diganti. Kalau gagal, setelan lama tetap dipakai.
+`/restore` hanya bisa dipakai dari **private chat owner**. Bot memberi alarm saat sesi dimulai, meminta file backup `.redeyebak` (kirim sebagai dokumen, bukan foto/teks), lalu PIN backup. Setelan baru **tidak langsung** dipakai: bot mengecek token baru (`getMe`), Chat ID baru (`getChat`), dan mengirim tes pesan ke chat baru. Kalau lolos, bot memberi **jeda batal 60 detik**; kirim `/restore batal` selama jeda. Saat jatuh tempo token/chat dicek ulang, lalu token, Chat ID, owner ID, interval sync, dan interval foto diganti. Kalau gagal, setelan lama tetap dipakai.
 
 - Buka bot baru dan kirim `/start` sekali dari chat tujuan sebelum restore, supaya bot baru boleh mengirim ke sana.
 - Sesi restore berlaku 10 menit; PIN salah maksimal 3 kali.
 - Pesan file dan PIN dihapus setelah diproses. File backup berisi token terenkripsi PIN — pakai PIN minimal 8 digit dan jangan disebarkan.
 - Setelah berhasil, bot lama mengirim pemberitahuan terakhir ke chat lama (kalau masih bisa), lalu tidak dipakai lagi.
-- **Mode ketat (opsional):** nyalakan Setup → **Kode restore ketat**, lalu kirim `/pulihkan <kode 6 digit>`. Kode berputar tiap 10 menit, hanya tampil di Setup, dan kode satu jendela sebelumnya masih diterima. Default mati.
+- **Mode ketat (opsional):** nyalakan Setup → **Kode restore ketat**, lalu kirim `/restore <kode 6 digit>`. Kode berputar tiap 10 menit, hanya tampil di Setup, dan kode satu jendela sebelumnya masih diterima. Default mati.
 - `/audit` mencatat perintah sensitif dan percobaan yang ditolak; log disimpan maksimal 50 entri.
 
-Perintah bernilai angka (`/photointerval`, `/patrolinterval`, `/pause`, `/syncinterval`, `/record`, `/recordvideo`, `/ring`, `/heartbeat`, `/jemput`) bisa diketik lengkap dengan nilainya, atau ketik perintahnya saja — bot akan meminta nilainya; balas angka dalam 5 menit. Sebagian juga punya tombol prompt di kategori: rekam audio/video di **📷 Media**, jemput di **🗺️ Lokasi & jejak**, bunyi HP di **⚙️ Alat & kontrol**.
+Perintah bernilai angka (`/photointerval`, `/patrolinterval`, `/pause`, `/syncinterval`, `/record`, `/recordvideo`, `/ring`, `/heartbeat`, `/pickup`) bisa diketik lengkap dengan nilainya, atau ketik perintahnya saja — bot akan meminta nilainya; balas angka dalam 5 menit. Sebagian juga punya tombol prompt di kategori: rekam audio/video di **📷 Media**, jemput di **🗺️ Lokasi & jejak**, bunyi HP di **⚙️ Alat & kontrol**.

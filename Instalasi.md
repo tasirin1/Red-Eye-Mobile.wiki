@@ -29,13 +29,13 @@
    - Cara tahan lama: tap **Aktifkan Aksesibilitas**, lalu di daftar layanan Aksesibilitas pilih aplikasi ini dan nyalakan — cukup sekali, tangkap layar tetap jalan walau HP restart. Jalur ini juga dipakai kalau izin Capture Screen belum diberikan.
    - Di Android 13+ aktifkan dulu **Izinkan setelan terbatas** seperti langkah 5. Di Oppo/Realme/OnePlus/ColorOS dan sebagian Xiaomi/HyperOS masih ada pemblokir kedua: **Opsi pengembang → Nonaktifkan pemantauan izin**.
 7. Tap **Anti-kill & Autostart**: izinkan autostart merek HP (Xiaomi/Oppo/Vivo/Huawei/Samsung/dll), matikan batasan baterai (unrestricted), dan izinkan **tampil di atas aplikasi lain**. Nyalakan Device Admin kalau perlu proteksi uninstall. Setelah itu tap **Tes anti-mati** untuk membuktikan service bisa hidup lagi sendiri.
-8. Kalau mau ringkasan pemakaian layar (`/layar`), tap **Screen time access** lalu aktifkan untuk app ini.
+8. Kalau mau ringkasan pemakaian layar (`/screentime`), tap **Screen time access** lalu aktifkan untuk app ini.
 9. Tap **Cek kesehatan perangkat** untuk ringkasan izin/status; dialognya punya jalan pintas ke perbaikan izin dan anti-mati.
 10. Tap **Enable monitoring**, selesai. Cek via **Send Status Now**.
-11. Opsional: buat backup setelan lewat tombol di Setup (file `.redeyebak` terenkripsi PIN) supaya pindah HP tidak perlu ketik ulang token. Backup menyertakan owner ID; restore lewat Setup hanya mengisi form (owner diterapkan saat **Save**), tetap tap **Save**. Untuk mengganti token/Chat ID/owner dari jarak jauh, kirim `/pulihkan` dari private chat owner lalu ikuti [[Perintah#Pulihkan setelan lewat bot]].
-12. Opsional: tap **Kode restore ketat** dan nyalakan switch kalau `/pulihkan` mau mewajibkan kode 6 digit dari perangkat.
+11. Opsional: buat backup setelan lewat tombol di Setup (file `.redeyebak` terenkripsi PIN) supaya pindah HP tidak perlu ketik ulang token. Backup menyertakan owner ID; restore lewat Setup hanya mengisi form (owner diterapkan saat **Save**), tetap tap **Save**. Untuk mengganti token/Chat ID/owner dari jarak jauh, kirim `/restore` dari private chat owner lalu ikuti [[Perintah#Pulihkan setelan lewat bot]].
+12. Opsional: tap **Kode restore ketat** dan nyalakan switch kalau `/restore` mau mewajibkan kode 6 digit dari perangkat.
 
-Masking OTP/bank nyala secara default. Ubah lewat `/notif otp on|off|status`.
+Masking OTP/bank nyala secara default. Ubah lewat `/notify otp on|off|status`.
 
 ## 5. Pairing owner (wajib untuk perintah)
 
